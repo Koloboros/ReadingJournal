@@ -2779,6 +2779,176 @@
    "about": "Nefese, bedene ve şu ana dikkat vermeyi, yani bilinçli farkındalığı çocuklara tanıtan SEN serisi kitabı. Sakinleşmek için basit farkındalık önerileri içerir.",
    "cover": "data/cocuk/kapak/doga-lila/b185.jpg?v=1793532104111",
    "ar": 0.996
+  },
+  {
+   "id": "b186",
+   "title": "Mız Mız Arı Miço",
+   "tags": [
+    "duygu",
+    "bilim"
+   ],
+   "age": "2-3",
+   "about": "Mızmızlanan küçük arı Miço'nun kovan ve çiçekler arasında geçen hikâyesi.",
+   "cover": "data/cocuk/kapak/doga-lila/b186.jpg",
+   "ar": 1.316
+  },
+  {
+   "id": "b187",
+   "title": "Tavşancan ile Faresu: Doğum Günü Kutlaması",
+   "tags": [
+    "gunluk",
+    "duygu"
+   ],
+   "age": "2-3",
+   "author": "Camilla Reid, Axel Scheffler",
+   "publisher": "Hep Kitap",
+   "series": [
+    "Tavşancan ile Faresu"
+   ],
+   "about": "Tavşancan ile Faresu'nun pastalı, balonlu, hediyeli doğum günü kutlaması. Arkadaşlarla bir araya gelmenin, paylaşmanın ve sevinmenin hikâyesi.",
+   "cover": "data/cocuk/kapak/doga-lila/b187.jpg",
+   "ar": 1.033
+  },
+  {
+   "id": "b188",
+   "title": "Uykuyu Sevmeyen Koala",
+   "tags": [
+    "uyku",
+    "duygu"
+   ],
+   "age": "2-3",
+   "about": "Uyumak istemeyen küçük bir koalanın hikâyesi. Uyku vaktine direnen çocuklarla birlikte okunacak, gece rutinini konu alan bir kitap.",
+   "cover": "data/cocuk/kapak/doga-lila/b188.jpg",
+   "ar": 1.305
+  },
+  {
+   "id": "b189",
+   "title": "Giyinmek İstemeyen Küçük Kirpi",
+   "tags": [
+    "gunluk",
+    "duygu"
+   ],
+   "age": "1-2",
+   "author": "Sinem Özen Canbolat, Resimleyen: Berk Öztürk",
+   "publisher": "Hayykitap Çocuk",
+   "about": "Giyinmek istemeyen küçük kirpinin hikâyesi. Gelişim psikoloğu yazarın 0-3 yaş dizisinden; giyinme anındaki direnci ve öz bakım becerisini konu alır.",
+   "cover": "data/cocuk/kapak/doga-lila/b189.jpg",
+   "ar": 1.057
+  },
+  {
+   "id": "b190",
+   "title": "Yemek Yemek İstemeyen Küçük Serçe",
+   "tags": [
+    "gunluk",
+    "duygu"
+   ],
+   "age": "1-2",
+   "author": "Sinem Özen Canbolat, Resimleyen: Berk Öztürk",
+   "publisher": "Hayykitap Çocuk",
+   "about": "Yemek yemek istemeyen küçük serçenin hikâyesi. Gelişim psikoloğu yazarın 0-3 yaş dizisinden; sofra zamanını ve yemeğe isteksizliği konu alır.",
+   "cover": "data/cocuk/kapak/doga-lila/b190.jpg",
+   "ar": 0.98
+  },
+  {
+   "id": "b191",
+   "title": "Tavşancan ile Faresu: Arkadaş Canlısı Salyangoz",
+   "tags": [
+    "bilim",
+    "duygu"
+   ],
+   "age": "2-3",
+   "author": "Axel Scheffler",
+   "publisher": "Hep Kitap",
+   "series": [
+    "Tavşancan ile Faresu"
+   ],
+   "about": "Tavşancan ile Faresu bahçede bir salyangozla karşılaşır. Küçük canlılara nazik davranmayı ve arkadaşlığı anlatan bir hikâye.",
+   "cover": "data/cocuk/kapak/doga-lila/b191.jpg",
+   "ar": 1.014
+  },
+  {
+   "id": "b192",
+   "title": "Tavşancan ile Faresu: Büyük Balon",
+   "tags": [
+    "duygu",
+    "gunluk"
+   ],
+   "age": "2-3",
+   "author": "Axel Scheffler",
+   "publisher": "Hep Kitap",
+   "series": [
+    "Tavşancan ile Faresu"
+   ],
+   "about": "Kırmızı büyük bir balon iki arkadaşın arasına girer. İstemek, paylaşmak, üzülmek ve barışmak üzerine kısa bir arkadaşlık hikâyesi.",
+   "cover": "data/cocuk/kapak/doga-lila/b192.jpg",
+   "ar": 0.914
+  },
+  {
+   "id": "b193",
+   "title": "Oyun Oynamak İsteyen Küçük Fok",
+   "tags": [
+    "gunluk",
+    "duygu"
+   ],
+   "age": "1-2",
+   "author": "Sinem Özen Canbolat, Resimleyen: Berk Öztürk",
+   "publisher": "Hayykitap Çocuk",
+   "about": "Oyun oynamak isteyen küçük fokun hikâyesi. Gelişim psikoloğu yazarın 0-3 yaş dizisinden; oyun ihtiyacını ve oyuna davet etmeyi konu alır.",
+   "cover": "data/cocuk/kapak/doga-lila/b193.jpg",
+   "ar": 0.947
+  },
+  {
+   "id": "b194",
+   "title": "Tavşancan ile Faresu: Küçük Su Birikintisi",
+   "tags": [
+    "gunluk",
+    "duygu"
+   ],
+   "age": "2-3",
+   "author": "Axel Scheffler",
+   "publisher": "Hep Kitap",
+   "series": [
+    "Tavşancan ile Faresu"
+   ],
+   "about": "Oyun sırasında Tavşancan'ın altına kaçırır. Tuvalet alışkanlığı döneminde yaşanan kazaları utandırmadan, arkadaş desteğiyle anlatan bir hikâye.",
+   "cover": "data/cocuk/kapak/doga-lila/b194.jpg",
+   "ar": 1.029
+  },
+  {
+   "id": "b195",
+   "title": "Korkusuz Kokarca",
+   "tags": [
+    "duygu"
+   ],
+   "age": "2-3",
+   "about": "Küçük bir kokarcanın cesaret hikâyesi. Korkuyla baş etmeyi ve cesur olmayı konu alır.",
+   "cover": "data/cocuk/kapak/doga-lila/b195.jpg",
+   "ar": 1.152
+  },
+  {
+   "id": "b196",
+   "title": "Uçmak İsteyen Kurbağa",
+   "tags": [
+    "duygu",
+    "bilim"
+   ],
+   "age": "2-3",
+   "about": "Gölde yaşayan, uçmayı hayal eden küçük bir kurbağanın hikâyesi.",
+   "cover": "data/cocuk/kapak/doga-lila/b196.jpg",
+   "ar": 1.34
+  },
+  {
+   "id": "b197",
+   "title": "3 Yaş İçin Öyküler",
+   "tags": [
+    "masal",
+    "gunluk"
+   ],
+   "age": "3-5",
+   "publisher": "İş Bankası Kültür Yayınları",
+   "about": "Üç yaşındaki çocuklar için kısa ve eğlenceli öykülerden oluşan resimli derleme.",
+   "cover": "data/cocuk/kapak/doga-lila/b197.jpg",
+   "ar": 0.861
   }
  ],
  "lists": [
