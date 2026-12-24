@@ -24,3 +24,12 @@ Kayıt yapabilmek için cihazda bir GitHub erişim anahtarı gerekir:
 4. Sitede **Kurulum** ekranına anahtarı yapıştır.
 
 Arkadaşlar için: Kurulum ekranındaki "Bağlantıyı kopyala" ile bir kurulum bağlantısı gönder; bağlantıyı her cihazda bir kez açmaları yeter. Bağlantıyı yalnızca kitaplığı kullanacak kişilerle paylaş. Bir sorun olursa anahtarı GitHub'dan iptal edip yenisini oluştur; repo geçmişinden her değişiklik geri alınabilir.
+
+## Masaüstü uygulaması (Windows)
+
+`desktop/` klasörü, siteyi kendi penceresinde açan küçük bir Electron kabuğudur. Uygulama kodu ve kitaplıklar hep siteden geldiği için site güncellenince uygulama da güncellenir; yeniden kurmak gerekmez.
+
+- **İndirme:** GitHub → Actions → "Masaüstü uygulaması" → son başarılı çalıştırma → `BizimEv-Windows`. İçinde kurulum dosyası (`BizimEv-Kurulum-….exe`) ve kurulumsuz çalışan sürüm (`BizimEv-Tasinabilir-….exe`) bulunur.
+- **Kurulum bağlantısı:** Bağlantıyı kopyala, uygulamada Alt tuşuyla menüyü aç → Bizim Ev → "Kurulum bağlantısını yapıştır". Anahtar, Kurulum ekranına elle de yapıştırılabilir.
+- **İlk açılış:** Dosya imzalı olmadığı için Windows "Bilgisayarınızı korudu" uyarısı gösterebilir; "Ek bilgi → Yine de çalıştır" ile açılır.
+- **Kendi bilgisayarında derlemek için:** `cd desktop`, `npm install`, `npm run dist` (deneme için `npm start`).

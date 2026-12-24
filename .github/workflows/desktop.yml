@@ -1,0 +1,47 @@
+name: Masaüstü uygulaması
+
+# desktop/ klasörü değişince Windows .exe dosyalarını üretir.
+# "desktop-v1.0.0" gibi bir etiket gönderilince dosyaları bir sürüme (Release) de ekler.
+on:
+  push:
+    branches: [main, 'claude/**']
+    tags: ['desktop-v*']
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+        working-directory: desktop
+      - run: npm run dist
+        working-directory: desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BizimEv-Windows
+          path: desktop/dist/*.exe
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/desktop-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: BizimEv-Windows
+          path: dist
+      - run: gh release create "$GITHUB_REF_NAME" dist/*.exe --repo "$GITHUB_REPOSITORY" --title "Bizim Ev masaüstü ${GITHUB_REF_NAME#desktop-v}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,39 @@
+{
+  "name": "bizim-ev",
+  "productName": "Bizim Ev",
+  "version": "1.0.0",
+  "description": "Bizim Ev masaüstü uygulaması",
+  "author": "Koloboros",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.koloboros.bizimev",
+    "productName": "Bizim Ev",
+    "files": ["main.js", "offline.html"],
+    "directories": {"buildResources": "build"},
+    "win": {
+      "target": [
+        {"target": "nsis", "arch": ["x64"]},
+        {"target": "portable", "arch": ["x64"]}
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "BizimEv-Kurulum-${version}.exe",
+      "shortcutName": "Bizim Ev"
+    },
+    "portable": {
+      "artifactName": "BizimEv-Tasinabilir-${version}.exe"
+    }
+  }
+}
