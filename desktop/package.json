@@ -1,8 +1,8 @@
 {
-  "name": "bizim-ev",
-  "productName": "Bizim Ev",
-  "version": "1.1.0",
-  "description": "Bizim Ev masaüstü uygulaması",
+  "name": "kolohub",
+  "productName": "KoloHub",
+  "version": "2.0.0",
+  "description": "KoloHub: araçlarımızın ana ekranı",
   "author": "Koloboros",
   "private": true,
   "main": "main.js",
@@ -15,11 +15,12 @@
     "electron-builder": "^26.18.0"
   },
   "build": {
-    "appId": "io.github.koloboros.bizimev",
-    "productName": "Bizim Ev",
+    "appId": "io.github.koloboros.kolohub",
+    "productName": "KoloHub",
     "files": [
       "main.js",
-      "durum.html"
+      "durum.html",
+      "hub/**"
     ],
     "directories": {
       "buildResources": "build"
@@ -44,11 +45,11 @@
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "artifactName": "BizimEv-Kurulum-${version}.exe",
-      "shortcutName": "Bizim Ev"
+      "artifactName": "KoloHub-Kurulum-${version}.exe",
+      "shortcutName": "KoloHub"
     },
     "portable": {
-      "artifactName": "BizimEv-Tasinabilir-${version}.exe"
+      "artifactName": "KoloHub-Tasinabilir-${version}.exe"
     },
     "extraResources": [
       {

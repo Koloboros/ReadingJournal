@@ -27,7 +27,7 @@ jobs:
         working-directory: desktop
       - uses: actions/upload-artifact@v4
         with:
-          name: BizimEv-Windows
+          name: KoloHub-Windows
           path: desktop/dist/*.exe
           if-no-files-found: error
 
@@ -40,8 +40,8 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: BizimEv-Windows
+          name: KoloHub-Windows
           path: dist
-      - run: gh release create "$GITHUB_REF_NAME" dist/*.exe --repo "$GITHUB_REPOSITORY" --title "Bizim Ev masaüstü ${GITHUB_REF_NAME#desktop-v}" --generate-notes
+      - run: gh release create "$GITHUB_REF_NAME" dist/*.exe --repo "$GITHUB_REPOSITORY" --title "KoloHub ${GITHUB_REF_NAME#desktop-v}" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

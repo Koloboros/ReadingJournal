@@ -851,7 +851,7 @@ function openPeople(){
 }
 function openSetup(){
   if(DESK)return openSheet(`<div class="sheet-h"><h2>Arama anahtarları</h2><button class="x" data-act="close" aria-label="Kapat">×</button></div>
-  <div class="sheet-b"><p><b>Kayıtların bu bilgisayarda duruyor.</b> Veri klasörünü menüden (Alt tuşu → Bizim Ev) açabilir ya da değiştirebilirsin.</p>${keysForm()}</div>`);
+  <div class="sheet-b"><p><b>Kayıtların bu bilgisayarda duruyor.</b> Veri klasörünü menüden (Alt tuşu → KoloHub) açabilir ya da değiştirebilirsin.</p>${keysForm()}</div>`);
   const t=GH.token();
   const link=t?location.origin+location.pathname+'#kurulum='+encodeURIComponent(t)+'&ara='+encodeURIComponent(btoa(JSON.stringify(KEYS))):'';
   openSheet(`<div class="sheet-h"><h2>Kurulum</h2><button class="x" data-act="close" aria-label="Kapat">×</button></div>

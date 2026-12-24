@@ -25,15 +25,24 @@ Kayıt yapabilmek için cihazda bir GitHub erişim anahtarı gerekir:
 
 Arkadaşlar için: Kurulum ekranındaki "Bağlantıyı kopyala" ile bir kurulum bağlantısı gönder; bağlantıyı her cihazda bir kez açmaları yeter. Bağlantıyı yalnızca kitaplığı kullanacak kişilerle paylaş. Bir sorun olursa anahtarı GitHub'dan iptal edip yenisini oluştur; repo geçmişinden her değişiklik geri alınabilir.
 
-## Masaüstü uygulaması (Windows)
+## KoloHub (Windows programı)
 
-`desktop/` klasörü uygulamayı bir Windows programına çevirir. Program siteyi açmaz: uygulamanın dosyaları (`index.html`, `css/`, `js/`) exe'nin içindedir, kayıtlar da GitHub'da değil **bilgisayardaki veri klasöründe** durur.
+`desktop/` klasörü **KoloHub**'ı üretir: açılınca bir ana ekran gelir, araçlar orada birer kutu olarak durur. İlk araç Bizim Ev'dir. Program siteyi açmaz: araçların dosyaları exe'nin içindedir, kayıtlar da GitHub'da değil **bilgisayardaki veri klasöründe** durur.
 
-- **İndirme:** GitHub → Actions → "Masaüstü uygulaması" → son başarılı çalıştırma → `BizimEv-Windows`. İçinde kurulum dosyası (`BizimEv-Kurulum-….exe`) ve kurulumsuz çalışan sürüm (`BizimEv-Tasinabilir-….exe`) bulunur.
-- **İlk açılış:** Program kayıtların nerede duracağını sorar (Drive ile yedeklemek için Drive klasörünün içinde bir yer seçilebilir), sonra Duygu, Can ve Doğa Lila'nın kitaplıklarını bu repodan bir kez indirir. Bundan sonra repoya ne okur ne yazar.
-- **Veri klasörü:** `<seçilen klasör>/bizim-ev/` altında düz dosyalar: `kisiler.json`, `kitapliklar/<kisi>.json`, `kesfet.json`, `ortak/`, `cocuk/` (çocuk rafı ve kapak fotoğrafları). Menüden (Alt tuşu → Bizim Ev) açılır ve değiştirilir.
-- **Arama anahtarları (TMDB, RAWG, Google Books):** Uygulamanın altındaki "Arama anahtarları"ndan elle girilir ya da sitedeki kurulum bağlantısı kopyalanıp menüden "Arama anahtarlarını kurulum bağlantısından al" seçilir.
+- **İndirme:** GitHub → Actions → "Masaüstü uygulaması" → son başarılı çalıştırma → `KoloHub-Windows`. İçinde kurulum dosyası (`KoloHub-Kurulum-….exe`) ve kurulumsuz çalışan sürüm (`KoloHub-Tasinabilir-….exe`) bulunur.
+- **Veri klasörü:** `Videolar\Projeler\Apps\KoloHub`. Program ilk açılışta kendisi oluşturur; yeri menüden (Alt tuşu → KoloHub) değiştirilebilir. İçinde araç başına bir alt klasör vardır. `bizim-ev/` altında düz dosyalar durur: `kisiler.json`, `kitapliklar/<kisi>.json`, `kesfet.json`, `ortak/`, `cocuk/` (çocuk rafı ve kapak fotoğrafları).
+- **İlk açılış:** Veri klasöründe Bizim Ev kayıtları yoksa Duygu, Can ve Doğa Lila'nın kitaplıkları bu repodan bir kez indirilir. Bundan sonra program repoya ne okur ne yazar.
+- **Araçtan ana ekrana dönüş:** sol alttaki "KoloHub" düğmesi ya da Alt+Home.
+- **Arama anahtarları (TMDB, RAWG, Google Books):** Bizim Ev'in altındaki "Arama anahtarları"ndan elle girilir ya da sitedeki kurulum bağlantısı kopyalanıp menüden "Bizim Ev: arama anahtarlarını kurulum bağlantısından al" seçilir.
 - **Windows uyarısı:** Dosya imzalı olmadığı için ilk açılışta "Bilgisayarınızı korudu" çıkabilir; "Ek bilgi → Yine de çalıştır" ile açılır.
 - **Kendi bilgisayarında derlemek için:** `cd desktop`, `npm install`, `npm run dist` (deneme için `npm start`).
 
-Site ile masaüstü programı aynı kodu kullanır; kod `app://` adresinden açıldığını görünce GitHub yerine veri klasörünü kullanır (`js/app.js` içinde `DESK`).
+### Yeni araç eklemek
+
+1. Aracın dosyalarını (sayfa, görünüm, kod) repoya koy ve `desktop/package.json` içindeki `extraResources` listesine ekle.
+2. `desktop/main.js` içindeki `ARACLAR` listesine bir satır ekle (kimlik, ad, açıklama, klasör).
+3. `desktop/hub/ikon/<kimlik>.svg` olarak bir ikon koy.
+
+Araç `app://<kimlik>/` adresinden açılır; `data/…` adreslerine yaptığı okuma (GET) ve yazma (PUT) istekleri veri klasöründeki `<kimlik>/` alt klasörüne gider.
+
+Bizim Ev'in sitesi ile programdaki hali aynı kodu kullanır; kod `app://` adresinden açıldığını görünce GitHub yerine veri klasörünü kullanır (`js/app.js` içinde `DESK`).
