@@ -34,7 +34,8 @@ const ayarDosyasi = () => path.join(app.getPath('userData'), 'ayarlar.json');
 let ayar = {};
 const ayarOku = () => { try { ayar = JSON.parse(fs.readFileSync(ayarDosyasi(), 'utf8')) } catch { ayar = {} } };
 const ayarYaz = () => { try { fs.writeFileSync(ayarDosyasi(), JSON.stringify(ayar, null, 1)) } catch {} };
-const varsayilanVeri = () => path.join(app.getPath('videos'), 'Projeler', 'Apps', 'KoloHub');
+/* kod KoloHub klasöründe, kayıtlar onun içindeki veri/ alt klasöründe durur (veri/ git'e girmez) */
+const varsayilanVeri = () => path.join(app.getPath('videos'), 'Projeler', 'Apps', 'KoloHub', 'veri');
 const veriKoku = () => process.env.KOLOHUB_VERI || ayar.veri || varsayilanVeri();
 const veriDir = (arac = ARAC) => path.join(veriKoku(), arac);
 const veriVar = kok => fs.existsSync(path.join(kok, ARAC, 'kisiler.json'));
