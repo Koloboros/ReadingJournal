@@ -1,12 +1,12 @@
 name: Masaüstü uygulaması
 
-# desktop/ klasörü değişince Windows .exe dosyalarını üretir.
+# Uygulama (index.html, css, js) ya da desktop/ klasörü değişince Windows .exe dosyalarını üretir.
 # "desktop-v1.0.0" gibi bir etiket gönderilince dosyaları bir sürüme (Release) de ekler.
 on:
   push:
     branches: [main, 'claude/**']
     tags: ['desktop-v*']
-    paths: ['desktop/**', '.github/workflows/desktop.yml']
+    paths: ['desktop/**', 'index.html', 'css/**', 'js/**', '.github/workflows/desktop.yml']
   workflow_dispatch:
 
 jobs:

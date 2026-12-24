@@ -112,15 +112,18 @@ const API=`https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/${RO
 const K={token:'rj-token',me:'rj-me',viewing:'rj-viewing'};
 /* opened from this computer for testing: read the files next to the page and only log commits */
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+/* masaüstü uygulaması: dosyalar GitHub'da değil bilgisayardaki veri klasöründe durur; kabuk data/… adreslerini o klasöre bağlar */
+const DESK=location.protocol==='app:';
 const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
 const b64enc=s=>{const u=new TextEncoder().encode(s);let bin='';for(let i=0;i<u.length;i+=0x8000)bin+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(bin)};
 const b64dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const GH={
-  token:()=>ls.get(K.token),
+  token:()=>DESK?'yerel':ls.get(K.token),
   headers(){const h={Accept:'application/vnd.github+json'};const t=this.token();if(t)h.Authorization='Bearer '+t;return h},
   /* {data, sha} · null when the file does not exist yet */
   async get(path){
     if(LOCAL){const r=await fetch(path+'?_='+Date.now(),{cache:'no-store'});return r.ok?{data:await r.json(),sha:'local'}:null}
+    if(DESK){const r=await fetch(path+'?_='+Date.now(),{cache:'no-store'});if(r.status===404)return null;if(!r.ok)throw Object.assign(new Error('http '+r.status),{status:r.status});return{data:await r.json(),sha:'yerel'}}
     try{
       const r=await fetch(API+path+'?ref='+REPO.branch+'&_='+Date.now(),{headers:this.headers(),cache:'no-store'});
       if(r.status===404)return null;
@@ -136,13 +139,14 @@ const GH={
     }
   },
   async sha(path){
-    if(LOCAL)return 'local';
+    if(LOCAL)return 'local';if(DESK)return 'yerel';
     const r=await fetch(API+path+'?ref='+REPO.branch+'&_='+Date.now(),{headers:this.headers(),cache:'no-store'});
     if(r.status===404)return null;if(!r.ok)throw Object.assign(new Error('http '+r.status),{status:r.status});
     return (await r.json()).sha;
   },
   async put(path,data,sha,message,keepalive=false){
     if(LOCAL){console.info('[yerel deneme] commit:',message,path,data);return 'local'}
+    if(DESK){const r=await fetch(path,{method:'PUT',body:JSON.stringify(data,null,1)});if(!r.ok)throw Object.assign(new Error('http '+r.status),{status:r.status});return 'yerel'}
     const body=JSON.stringify({message,content:b64enc(JSON.stringify(data,null,1)),branch:REPO.branch,...(sha?{sha}:{})});
     const r=await fetch(API+path,{method:'PUT',headers:{...this.headers(),'Content-Type':'application/json'},body,keepalive:keepalive&&body.length<60000});
     if(!r.ok)throw Object.assign(new Error('http '+r.status),{status:r.status});
@@ -267,7 +271,7 @@ function setSync(){
   const who=S.viewing?personName(S.viewing):'';
   el.textContent=S.mode==='loading'?'Yükleniyor…':S.mode==='offline'?'Bağlantı kurulamadı':S.mode==='pick'?'Sen kimsin?'
     :!S.canEdit?`${who} · ${S.viewing===S.me?'görüntüleme (anahtar yok)':'misafir görünümü'}`
-    :({pending:'Değişiklikler kaydedilecek…',saving:'GitHub’a kaydediliyor…',saved:'Kaydedildi ✓',error:'Kaydedilemedi'}[S.save]||`${who} · senin evin`);
+    :({pending:'Değişiklikler kaydedilecek…',saving:DESK?'Kaydediliyor…':'GitHub’a kaydediliyor…',saved:'Kaydedildi ✓',error:'Kaydedilemedi'}[S.save]||`${who} · senin evin`);
   const w=$('#who');if(w)w.innerHTML=`${avatarOf(S.people.find(p=>p.id===S.viewing))?`<span class="whoav">${personAv(S.people.find(p=>p.id===S.viewing))}</span>`:ico('person')}<span>${esc(S.viewing?personName(S.viewing):'Kimin evi?')}</span><span aria-hidden="true">▾</span>`;
 }
 
@@ -336,7 +340,7 @@ function render(){
     :S.keyProblem&&S.viewing===S.me?`<div class="banner warn"><span><b>Kayıt anahtarı çalışmıyor (${S.keyProblem}).</b> Süresi dolmuş ya da iptal edilmiş olabilir. Kurulum ekranından yeni anahtar gir.</span><button class="btn primary" data-act="setup">Kurulum</button></div>`
     :!GH.token()?`<div class="banner"><span><b>Bu cihazda kayıt anahtarı yok.</b> ${A().Item} ekleyebilmek için bir kez kurulum yap ya da arkadaşının gönderdiği kurulum bağlantısını aç.</span><button class="btn primary" data-act="setup">Kurulum</button></div>`
     :S.mode==='ready'&&!S.books.length?`<div class="banner"><span><b>Rafın boş.</b> İlk ${A().item} kaydını ekle; her değişiklik GitHub’a otomatik kaydedilir.</span><button class="btn primary" data-act="add">Ekle</button></div>`:'';
-    $('#view').innerHTML=ban+(['shelf','stamps','covers'].includes(S.tab)?fillBanner():'')+v+`<p class="foot">Raflar GitHub’daki <a href="https://github.com/${REPO.owner}/${REPO.repo}" target="_blank" rel="noopener">${REPO.owner}/${REPO.repo}</a> reposunda saklanıyor. <button class="linkbtn" data-act="setup">Kurulum</button><br>${A().credit||''}</p><button class="fab" data-act="rec" aria-label="Öneri al">${(()=>{const p=Store.extra?.pet;return p?petSVG(p.type,p.coat):ico('sparkle')})()}<span>Öneri al</span></button>`;
+    $('#view').innerHTML=ban+(['shelf','stamps','covers'].includes(S.tab)?fillBanner():'')+v+`<p class="foot">${DESK?'Raflar bu bilgisayardaki veri klasöründe saklanıyor.':`Raflar GitHub’daki <a href="https://github.com/${REPO.owner}/${REPO.repo}" target="_blank" rel="noopener">${REPO.owner}/${REPO.repo}</a> reposunda saklanıyor.`} <button class="linkbtn" data-act="setup">${DESK?'Arama anahtarları':'Kurulum'}</button><br>${A().credit||''}</p><button class="fab" data-act="rec" aria-label="Öneri al">${(()=>{const p=Store.extra?.pet;return p?petSVG(p.type,p.coat):ico('sparkle')})()}<span>Öneri al</span></button>`;
   /* on a phone the year picker sits in the page title instead of the crowded top bar */
   const ys=document.documentElement.dataset.view==='mobile'&&YEAR_TABS.includes(S.tab)&&!filmAll()&&$('#view .head h2 small');
   if(ys)ys.outerHTML=`<span class="yearsel" aria-label="Yıl seç"><button data-act="year" data-d="-1" aria-label="Önceki yıl">‹</button><span>${S.year}</span><button data-act="year" data-d="1" aria-label="Sonraki yıl">›</button></span>`;
@@ -846,6 +850,8 @@ function openPeople(){
   <div class="ed-foot"><button class="btn ghost" data-act="setup">Kurulum</button></div></div>`);
 }
 function openSetup(){
+  if(DESK)return openSheet(`<div class="sheet-h"><h2>Arama anahtarları</h2><button class="x" data-act="close" aria-label="Kapat">×</button></div>
+  <div class="sheet-b"><p><b>Kayıtların bu bilgisayarda duruyor.</b> Veri klasörünü menüden (Alt tuşu → Bizim Ev) açabilir ya da değiştirebilirsin.</p>${keysForm()}</div>`);
   const t=GH.token();
   const link=t?location.origin+location.pathname+'#kurulum='+encodeURIComponent(t)+'&ara='+encodeURIComponent(btoa(JSON.stringify(KEYS))):'';
   openSheet(`<div class="sheet-h"><h2>Kurulum</h2><button class="x" data-act="close" aria-label="Kapat">×</button></div>

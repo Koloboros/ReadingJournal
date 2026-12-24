@@ -178,6 +178,7 @@ function openKidForm(b){
 const kfSync=()=>{if(!KF||!$('#kf-t'))return;KF.title=$('#kf-t').value;KF.author=$('#kf-a').value;KF.publisher=$('#kf-p').value;KF.series=$('#kf-s').value.split(',').map(s=>s.trim()).filter(Boolean);KF.about=$('#kf-k').value;KF.note=$('#kf-n').value};
 async function kidUpload(id,b64){
   const p=`data/cocuk/kapak/${Kid.id}/${id}.jpg`;if(LOCAL)return p;
+  if(DESK){const r=await fetch(p,{method:'PUT',body:Uint8Array.from(atob(b64),c=>c.charCodeAt(0))});if(!r.ok)throw 0;return p}
   const sha=await GH.sha(p),r=await fetch(API+p,{method:'PUT',headers:{...GH.headers(),'Content-Type':'application/json'},body:JSON.stringify({message:`${Kid.cur().name}: kapak fotoğrafı`,content:b64,branch:REPO.branch,...(sha?{sha}:{})})});if(!r.ok)throw 0;return p;
 }
 const kidKey=s=>slug(s);

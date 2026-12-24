@@ -27,9 +27,13 @@ Arkadaşlar için: Kurulum ekranındaki "Bağlantıyı kopyala" ile bir kurulum 
 
 ## Masaüstü uygulaması (Windows)
 
-`desktop/` klasörü, siteyi kendi penceresinde açan küçük bir Electron kabuğudur. Uygulama kodu ve kitaplıklar hep siteden geldiği için site güncellenince uygulama da güncellenir; yeniden kurmak gerekmez.
+`desktop/` klasörü uygulamayı bir Windows programına çevirir. Program siteyi açmaz: uygulamanın dosyaları (`index.html`, `css/`, `js/`) exe'nin içindedir, kayıtlar da GitHub'da değil **bilgisayardaki veri klasöründe** durur.
 
 - **İndirme:** GitHub → Actions → "Masaüstü uygulaması" → son başarılı çalıştırma → `BizimEv-Windows`. İçinde kurulum dosyası (`BizimEv-Kurulum-….exe`) ve kurulumsuz çalışan sürüm (`BizimEv-Tasinabilir-….exe`) bulunur.
-- **Kurulum bağlantısı:** Bağlantıyı kopyala, uygulamada Alt tuşuyla menüyü aç → Bizim Ev → "Kurulum bağlantısını yapıştır". Anahtar, Kurulum ekranına elle de yapıştırılabilir.
-- **İlk açılış:** Dosya imzalı olmadığı için Windows "Bilgisayarınızı korudu" uyarısı gösterebilir; "Ek bilgi → Yine de çalıştır" ile açılır.
+- **İlk açılış:** Program kayıtların nerede duracağını sorar (Drive ile yedeklemek için Drive klasörünün içinde bir yer seçilebilir), sonra Duygu, Can ve Doğa Lila'nın kitaplıklarını bu repodan bir kez indirir. Bundan sonra repoya ne okur ne yazar.
+- **Veri klasörü:** `<seçilen klasör>/bizim-ev/` altında düz dosyalar: `kisiler.json`, `kitapliklar/<kisi>.json`, `kesfet.json`, `ortak/`, `cocuk/` (çocuk rafı ve kapak fotoğrafları). Menüden (Alt tuşu → Bizim Ev) açılır ve değiştirilir.
+- **Arama anahtarları (TMDB, RAWG, Google Books):** Uygulamanın altındaki "Arama anahtarları"ndan elle girilir ya da sitedeki kurulum bağlantısı kopyalanıp menüden "Arama anahtarlarını kurulum bağlantısından al" seçilir.
+- **Windows uyarısı:** Dosya imzalı olmadığı için ilk açılışta "Bilgisayarınızı korudu" çıkabilir; "Ek bilgi → Yine de çalıştır" ile açılır.
 - **Kendi bilgisayarında derlemek için:** `cd desktop`, `npm install`, `npm run dist` (deneme için `npm start`).
+
+Site ile masaüstü programı aynı kodu kullanır; kod `app://` adresinden açıldığını görünce GitHub yerine veri klasörünü kullanır (`js/app.js` içinde `DESK`).
