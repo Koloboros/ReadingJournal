@@ -2348,6 +2348,22 @@
    "updatedAt": 1797613484449,
    "endDate": "2026-12-13",
    "genre": "Roman"
+  },
+  {
+   "id": "bmy7npsvzza8l6",
+   "title": "Bir aile meselesi",
+   "author": "Zeynep Cihangir Çankaya & Serdar Çankaya ",
+   "pages": 232,
+   "year": 2025,
+   "genre": "Ebeveyn",
+   "color": "#f1e2a0",
+   "status": "reading",
+   "owned": true,
+   "format": "print",
+   "startDate": "2026-12-21",
+   "rating": 0,
+   "addedAt": 1798485307776,
+   "updatedAt": 1798485487713
   }
  ],
  "films": [
