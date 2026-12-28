@@ -2365,6 +2365,23 @@
    "addedAt": 1798485307776,
    "updatedAt": 1798485487713,
    "infoTried": true
+  },
+  {
+   "id": "bmy7nunqluqlx5",
+   "title": "Kalk Yerine Yat",
+   "author": "Şermin Yaşar",
+   "pages": 139,
+   "year": 2023,
+   "about": "Hayat bazen bir uyku sersemliğiyle karşılar bizi. Üstümüze bir ağırlık basar, olmayacak yerde uyuyakalırız, tutulup kalır her yanımız. Hep özlemini çektiğimiz bir ses gelip uyandırır sonra, \"Kalk, yerine yat\" der ve insan bu sesin sıcaklığına tutunur. Ve evet,",
+   "color": "#f1e2a0",
+   "status": "reading",
+   "owned": false,
+   "format": "audio",
+   "startDate": "2026-12-25",
+   "rating": 0,
+   "addedAt": 1798485534383,
+   "coverUrl": "https://books.google.com/books/content?id=GWPXEAAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+   "updatedAt": 1798485576249
   }
  ],
  "films": [
